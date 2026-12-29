@@ -15,11 +15,11 @@ export function generateDomainV1JsonSchema() {
 
 /**
  * JSON Schema of the configuration file, used by editors to validate and
- * complete awesome-to-site.yml
+ * complete awwwesome.yml
  */
 export function generateSiteConfigV1JsonSchema() {
 	return zodToJsonSchema(SiteConfigV1Schema, {
-		name: 'awesome-to-site-config.v1',
+		name: 'awwwesome-config.v1',
 		$refStrategy: 'none',
 	});
 }

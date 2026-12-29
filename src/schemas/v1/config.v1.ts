@@ -36,7 +36,7 @@ export const REPOSITORY_SECTIONS = [
 ];
 
 /**
- * The whole configuration file (awesome-to-site.yml).
+ * The whole configuration file (awwwesome.yml).
  *
  * `theme` is independent of the list: any theme shows any list. Its settings
  * (color, font, grouping...) are opaque here because each theme validates its

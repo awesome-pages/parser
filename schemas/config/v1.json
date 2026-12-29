@@ -1,8 +1,8 @@
 {
 	"$id": "https://awesome-pages.github.io/schemas/config/v1.json",
-	"$ref": "#/definitions/awesome-to-site-config.v1",
+	"$ref": "#/definitions/awwwesome-config.v1",
 	"definitions": {
-		"awesome-to-site-config.v1": {
+		"awwwesome-config.v1": {
 			"type": "object",
 			"properties": {
 				"version": {
