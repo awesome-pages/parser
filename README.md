@@ -437,9 +437,9 @@ This package uses [zero-release](https://github.com/zero-release/zero-release) f
 Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 - `feat:` — new feature (minor version bump)
-- `fix:` — bug fix (patch version bump)
+- `fix:`, `perf:` — bug fix or faster code (patch version bump)
 - `feat!:` or `BREAKING CHANGE:` — breaking change (major version bump)
-- `docs:`, `chore:`, `style:`, `refactor:`, `perf:`, `test:` — no version bump
+- `docs:`, `chore:`, `style:`, `refactor:`, `test:` — no version bump
 
 **Example:**
 
