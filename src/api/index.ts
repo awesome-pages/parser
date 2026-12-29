@@ -1,5 +1,6 @@
 import { runParse } from '@/api/parseRunner';
 import { parseAndNormalizeOptions } from '@/api/schema';
+import type { ReadConfigV1Input } from '@/schemas/v1/config.v1';
 
 export type Artifact =
 	| 'domain'
@@ -21,6 +22,8 @@ export type SourceSpec = {
 	from: string | string[];
 	outputs: OutputTarget[];
 	strict?: boolean;
+	/** How to read the list: sections to hide and what its symbols mean */
+	read?: ReadConfigV1Input;
 };
 
 export type ParseOptions = {

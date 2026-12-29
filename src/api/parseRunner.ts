@@ -10,8 +10,7 @@ import { buildPlaceholderContext } from '@/api/helpers/placeholderContext';
 import { renderTemplate } from '@/api/helpers/renderTemplate';
 import { CacheManager, NoopCacheManager } from '@/cache/manager';
 import { buildIndex } from '@/core/helpers/buildIndex';
-import { mdastToDomain } from '@/core/mdastToDomain';
-import { markdownToAst } from '@/core/parser';
+import { parseMarkdown } from '@/core/parseMarkdown';
 import type { DomainV1 } from '@/schemas/v1/domain.v1';
 import { createSource } from '@/sources/createSource';
 import type { Artifact, ParseResultFile } from './index';
@@ -61,24 +60,10 @@ export async function runParse(
 					const markdown = await source.read(cache);
 					const sourceId = source.id();
 
-					const {
-						tree,
-						title,
-						description,
-						descriptionHtml,
-						frontmatter,
-						language,
-					} = await markdownToAst(markdown, sourceId);
-
-					const domain: DomainV1 = mdastToDomain(tree, {
-						title,
-						description,
-						descriptionHtml,
-						frontmatter,
-						language,
-						generatedAt: new Date().toISOString(),
+					const domain = await parseMarkdown(markdown, {
 						source: sourceId,
 						strict,
+						read: spec.read,
 					});
 
 					const baseCtx = buildPlaceholderContext({
