@@ -424,7 +424,7 @@ pnpm run format
 
 ### Publishing
 
-This package uses [semantic-release](https://semantic-release.gitbook.io/) for automated versioning and publishing. When commits are merged to the `main` branch:
+This package uses [zero-release](https://github.com/zero-release/zero-release) for automated versioning and publishing. When commits are merged to the `main` branch:
 
 1. Commit messages are analyzed to determine the version bump (major/minor/patch)
 2. CHANGELOG.md is automatically generated
