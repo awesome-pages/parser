@@ -19,6 +19,16 @@
 				"types": "./dist/index.d.cts",
 				"default": "./dist/index.cjs"
 			}
+		},
+		"./core": {
+			"import": {
+				"types": "./dist/core.d.ts",
+				"default": "./dist/core.js"
+			},
+			"require": {
+				"types": "./dist/core.d.cts",
+				"default": "./dist/core.cjs"
+			}
 		}
 	},
 	"files": [
@@ -54,7 +64,7 @@
 		"test": "vitest run",
 		"dev:test": "vitest",
 		"parse": "tsx src/cli.ts examples/awesome-click-and-use.md readme.domain.json",
-		"generate:schema": "tsx generate-schema.ts > schemas/domain/v1.json",
+		"generate:schema": "tsx generate-schema.ts && biome format --write schemas",
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
 		"format": "biome format --write .",

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { type ReadConfigV1, ReadConfigV1Schema } from '@/schemas/v1/config.v1';
 import type { Artifact } from './index';
 
 export const ArtifactSchema = z.enum([
@@ -21,6 +22,7 @@ export const SourceSpecSchema = z.object({
 	from: z.union([z.string().min(1), z.array(z.string().min(1)).min(1)]),
 	outputs: z.array(OutputTargetSchema).min(1),
 	strict: z.boolean().optional(),
+	read: ReadConfigV1Schema.optional(),
 });
 
 export const ParseOptionsSchema = z.object({
@@ -42,6 +44,7 @@ export type NormalizedSource = {
 	from: string[];
 	outputs: NormalizedOutput[];
 	strict?: boolean;
+	read?: ReadConfigV1;
 };
 
 export type NormalizedOptions = {
@@ -70,6 +73,7 @@ export function parseAndNormalizeOptions(input: unknown): NormalizedOptions {
 		cachePath,
 		sources: parsed.sources.map((s) => ({
 			strict: s.strict,
+			...(s.read && { read: s.read }),
 			from: Array.isArray(s.from) ? s.from : [s.from],
 			outputs: s.outputs.map((o) => ({
 				artifact: Array.isArray(o.artifact) ? o.artifact : [o.artifact],

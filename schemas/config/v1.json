@@ -1,0 +1,78 @@
+{
+	"$id": "https://awesome-pages.github.io/schemas/config/v1.json",
+	"$ref": "#/definitions/awwwesome-config.v1",
+	"definitions": {
+		"awwwesome-config.v1": {
+			"type": "object",
+			"properties": {
+				"version": {
+					"type": "number",
+					"const": 1,
+					"default": 1
+				},
+				"source": {
+					"type": "string",
+					"minLength": 1,
+					"default": "README.md",
+					"description": "The Markdown file with the list, relative to the repository."
+				},
+				"title": {
+					"type": "string",
+					"minLength": 1
+				},
+				"description": {
+					"type": "string",
+					"minLength": 1
+				},
+				"read": {
+					"type": "object",
+					"properties": {
+						"hide": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"minLength": 1
+							},
+							"default": [
+								"Contribute",
+								"Contributing",
+								"Contribution",
+								"Contributions",
+								"Contribution Guidelines",
+								"Contributors",
+								"License",
+								"Licence"
+							],
+							"description": "Titles of sections to leave out, with everything inside them. Case, emojis and punctuation do not matter."
+						},
+						"markers": {
+							"type": "object",
+							"additionalProperties": {
+								"type": "string",
+								"minLength": 1
+							},
+							"default": {},
+							"description": "What each symbol used in the list means, such as \"🔓\": \"Open source\". Without it, symbols at the start or end of an item are collected as they are."
+						}
+					},
+					"additionalProperties": false,
+					"default": {}
+				},
+				"theme": {
+					"type": "object",
+					"properties": {
+						"name": {
+							"type": "string",
+							"minLength": 1,
+							"default": "classic"
+						}
+					},
+					"additionalProperties": true,
+					"default": {}
+				}
+			},
+			"additionalProperties": false
+		}
+	},
+	"$schema": "http://json-schema.org/draft-07/schema#"
+}

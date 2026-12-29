@@ -1,4 +1,5 @@
 import { zodToJsonSchema } from 'zod-to-json-schema';
+import { SiteConfigV1Schema } from './config.v1';
 import { DomainV1Base } from './domain.v1';
 
 /**
@@ -8,6 +9,17 @@ import { DomainV1Base } from './domain.v1';
 export function generateDomainV1JsonSchema() {
 	return zodToJsonSchema(DomainV1Base, {
 		name: 'awesome-pages-domain.v1',
+		$refStrategy: 'none',
+	});
+}
+
+/**
+ * JSON Schema of the configuration file, used by editors to validate and
+ * complete awwwesome.yml
+ */
+export function generateSiteConfigV1JsonSchema() {
+	return zodToJsonSchema(SiteConfigV1Schema, {
+		name: 'awwwesome-config.v1',
 		$refStrategy: 'none',
 	});
 }

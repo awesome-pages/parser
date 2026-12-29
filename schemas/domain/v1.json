@@ -1,0 +1,210 @@
+{
+	"$id": "https://awesome-pages.github.io/schemas/domain/v1.json",
+	"$ref": "#/definitions/awesome-pages-domain.v1",
+	"definitions": {
+		"awesome-pages-domain.v1": {
+			"type": "object",
+			"properties": {
+				"$schema": {
+					"type": "string",
+					"format": "uri"
+				},
+				"schemaVersion": {
+					"type": "number",
+					"const": 1
+				},
+				"meta": {
+					"type": "object",
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"description": {
+							"type": "string"
+						},
+						"descriptionHtml": {
+							"type": "string"
+						},
+						"generatedAt": {
+							"type": "string",
+							"format": "date-time"
+						},
+						"source": {
+							"type": "string",
+							"minLength": 1
+						},
+						"language": {
+							"type": "string"
+						},
+						"frontmatter": {
+							"type": "object",
+							"additionalProperties": {}
+						},
+						"markers": {
+							"type": "object",
+							"additionalProperties": {
+								"type": "string"
+							}
+						}
+					},
+					"required": ["generatedAt", "source"],
+					"additionalProperties": false
+				},
+				"sections": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "string",
+								"minLength": 1
+							},
+							"title": {
+								"type": "string",
+								"minLength": 1
+							},
+							"parentId": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"depth": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"order": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"path": {
+								"type": "string",
+								"minLength": 1
+							},
+							"descriptionHtml": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "null"
+									}
+								]
+							}
+						},
+						"required": [
+							"id",
+							"title",
+							"parentId",
+							"depth",
+							"order",
+							"path",
+							"descriptionHtml"
+						],
+						"additionalProperties": false
+					}
+				},
+				"items": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"id": {
+								"type": "string",
+								"minLength": 1
+							},
+							"sectionId": {
+								"type": "string",
+								"minLength": 1
+							},
+							"title": {
+								"type": "string",
+								"minLength": 1
+							},
+							"url": {
+								"type": "string",
+								"format": "uri"
+							},
+							"description": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"descriptionHtml": {
+								"anyOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"order": {
+								"type": "integer",
+								"minimum": 0
+							},
+							"tags": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							},
+							"links": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"title": {
+											"type": "string",
+											"minLength": 1
+										},
+										"url": {
+											"type": "string",
+											"format": "uri"
+										}
+									},
+									"required": ["title", "url"],
+									"additionalProperties": false
+								}
+							},
+							"markers": {
+								"type": "array",
+								"items": {
+									"type": "string",
+									"minLength": 1
+								}
+							},
+							"format": {
+								"type": "string",
+								"enum": ["list", "table", "paragraph", "heading"]
+							}
+						},
+						"required": [
+							"id",
+							"sectionId",
+							"title",
+							"description",
+							"descriptionHtml",
+							"order",
+							"tags"
+						],
+						"additionalProperties": false
+					}
+				}
+			},
+			"required": ["schemaVersion", "meta", "sections", "items"],
+			"additionalProperties": false
+		}
+	},
+	"$schema": "http://json-schema.org/draft-07/schema#"
+}

@@ -7,6 +7,10 @@
 
 // Artifact generators
 export { generateBookmarksHtml } from './api/artifacts/generateBookmarksHtml.js';
+export { generateCsv } from './api/artifacts/generateCsv.js';
+export { generateJsonFeed } from './api/artifacts/generateJsonFeed.js';
+export { generateRssXml } from './api/artifacts/generateRssXml.js';
+export { generateSitemap } from './api/artifacts/generateSitemap.js';
 export type {
 	Artifact,
 	OutputTarget,
@@ -18,11 +22,10 @@ export type {
 export { parse } from './api/index.js';
 export type { SearchIndex } from './core/helpers/buildIndex.js';
 export { buildIndex } from './core/helpers/buildIndex.js';
-// Domain types
-export type {
-	DomainV1,
-	ItemV1,
-	SectionV1,
-} from './schemas/v1/domain.v1.js';
+// Everything that also runs in the browser
+export * from './core.js';
 // Schema generation
-export { generateDomainV1JsonSchema } from './schemas/v1/jsonSchema.js';
+export {
+	generateDomainV1JsonSchema,
+	generateSiteConfigV1JsonSchema,
+} from './schemas/v1/jsonSchema.js';

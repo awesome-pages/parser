@@ -119,6 +119,49 @@ const bookmarksHtml = generateBookmarksHtml(domain);
 const searchIndex = buildIndex(domain);
 ```
 
+### Use in the Browser
+
+`@awesome-pages/parser/core` reads the text of a list without touching files or the network, so it also runs in the browser:
+
+```typescript
+import { parseMarkdown } from '@awesome-pages/parser/core';
+
+const domain = await parseMarkdown(markdown, {
+  // Relative links are resolved against it
+  source: 'github:teles/awesome-seo@main:README.md',
+  // Optional
+  read: {
+    hide: ['License'],
+    markers: { '🔓': 'Open source', '💵': 'Paid' },
+  },
+});
+```
+
+It understands lists, tables, paragraphs that start with a link and headings that are links. Besides title, address and description, each item has:
+
+* `markers` — symbols found beside it, such as `🔓` or `` `MIT` ``
+* `links` — other links mentioned in the same item
+* `format` — `list`, `table`, `paragraph` or `heading`
+
+### Configuration File
+
+`SiteConfigV1Schema` validates the file that describes a website made from a list. Everything is optional:
+
+```yaml
+version: 1
+source: README.md
+read:
+  hide: [Contributing, License]
+  markers:
+    "🔓": Open source
+    "💵": Paid
+theme:
+  name: classic
+  color: "#3B82F6"
+```
+
+The parser only reads `read`. Any theme shows any list, and the settings inside `theme` belong to each theme, which validates its own. Setting `hide` replaces the default, which hides the sections about contributing and the license.
+
 ### Generate JSON Schema
 
 Get the TypeScript-generated JSON Schema for the Domain v1 format:
