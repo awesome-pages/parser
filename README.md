@@ -424,7 +424,7 @@ pnpm run format
 
 ### Publishing
 
-This package uses [semantic-release](https://semantic-release.gitbook.io/) for automated versioning and publishing. When commits are merged to the `main` branch:
+This package uses [zero-release](https://github.com/zero-release/zero-release) for automated versioning and publishing. When commits are merged to the `main` branch:
 
 1. Commit messages are analyzed to determine the version bump (major/minor/patch)
 2. CHANGELOG.md is automatically generated
@@ -437,9 +437,9 @@ This package uses [semantic-release](https://semantic-release.gitbook.io/) for a
 Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 - `feat:` — new feature (minor version bump)
-- `fix:` — bug fix (patch version bump)
+- `fix:`, `perf:` — bug fix or faster code (patch version bump)
 - `feat!:` or `BREAKING CHANGE:` — breaking change (major version bump)
-- `docs:`, `chore:`, `style:`, `refactor:`, `perf:`, `test:` — no version bump
+- `docs:`, `chore:`, `style:`, `refactor:`, `test:` — no version bump
 
 **Example:**
 
