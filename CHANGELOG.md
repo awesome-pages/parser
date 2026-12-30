@@ -1,5 +1,24 @@
 # [1.1.0](https://github.com/awesome-pages/parser/compare/v1.0.0...v1.1.0) (2025-11-10)
 
+## v1.2.0
+
+Released on 2026-12-30.
+
+### Features
+
+- **core**: read any awesome list format and add the site configuration ([3ebfc91](https://github.com/awesome-pages/parser/commit/3ebfc912b3e1b5bd2ac6c0eacb5e11bf60d1e0a0))
+
+### Other Changes
+
+- Merge pull request #29 from awesome-pages/ci/zero-release ([9c1bdc8](https://github.com/awesome-pages/parser/commit/9c1bdc82ce2eb2c9d1044e8b4b985c3e16afc3ca))
+- docs: update the release rules ([fa634e9](https://github.com/awesome-pages/parser/commit/fa634e906f42edbdd6224685e335635a5ddf8850))
+- ci: release with zero-release ([486ef11](https://github.com/awesome-pages/parser/commit/486ef115f86bd245974c1440de8eee5cb9fa93ec))
+- Merge pull request #28 from awesome-pages/feature/contracts-and-list-formats ([875e775](https://github.com/awesome-pages/parser/commit/875e7757f31e024a9a09895ad0257a4d86819280))
+- refactor(schema): rename the site configuration to awwwesome ([f88b479](https://github.com/awesome-pages/parser/commit/f88b47914f6ee8a34c85c63eeef3dce99716f7df))
+- docs: add CSV artifact to available artifacts list ([dcc239a](https://github.com/awesome-pages/parser/commit/dcc239a7a1c4412dba275d3fe7f463af002042a1))
+
+[Compare changes](https://github.com/awesome-pages/parser/compare/v1.1.0...v1.2.0)
+
 
 ### Features
 
