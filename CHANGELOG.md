@@ -1,5 +1,19 @@
 # [1.1.0](https://github.com/awesome-pages/parser/compare/v1.0.0...v1.1.0) (2025-11-10)
 
+## v1.2.1
+
+Released on 2026-12-31.
+
+### Bug Fixes
+
+- accept spaces in the comments that mark the list ([6911d39](https://github.com/awesome-pages/parser/commit/6911d395832c639a75a3acf6c8d1a2f99d197ec4))
+
+### Other Changes
+
+- Merge pull request #30 from awesome-pages/fix/spaces-in-markers ([29c13f1](https://github.com/awesome-pages/parser/commit/29c13f16fe129e0ada6fd14ede4782e492f570bd))
+
+[Compare changes](https://github.com/awesome-pages/parser/compare/v1.2.0...v1.2.1)
+
 ## v1.2.0
 
 Released on 2026-12-30.
