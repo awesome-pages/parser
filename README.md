@@ -162,6 +162,19 @@ theme:
 
 The parser only reads `read`. Any theme shows any list, and the settings inside `theme` belong to each theme, which validates its own. Setting `hide` replaces the default, which hides the sections about contributing and the license.
 
+### Only a part of the file
+
+Comments in the Markdown, which GitHub does not show, say where the list starts and ends. The title and the description are still read from the whole file:
+
+```markdown
+<!-- awesome-pages:start -->
+## Tools
+- [Name](https://example.com) - Description
+<!-- awesome-pages:end -->
+```
+
+There can be more than one pair. To leave something out instead, put it between `<!-- awesome-pages:ignore:start -->` and `<!-- awesome-pages:ignore:end -->`.
+
 ### Generate JSON Schema
 
 Get the TypeScript-generated JSON Schema for the Domain v1 format:

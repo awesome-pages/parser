@@ -5,8 +5,12 @@ import type { VFile } from 'vfile';
 const remarkAwesomePagesMarkers: Plugin<[], Root> =
 	() =>
 	(tree: Root, file: VFile): void => {
+		// People write comments with spaces and without them
 		const isCmd = (value: string, cmd: string): boolean =>
-			value.trim() === `<!--awesome-pages:${cmd}-->`;
+			value
+				.trim()
+				.match(/^<!--\s*awesome-pages:([a-z:]+)\s*-->$/i)?.[1]
+				?.toLowerCase() === cmd;
 
 		let hasExplicitBlocks = false;
 		for (const node of tree.children) {
