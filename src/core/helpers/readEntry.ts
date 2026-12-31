@@ -25,8 +25,9 @@ export interface Entry {
 
 // A colon may also open a shortcode, such as :star:
 const SEPARATORS = /^(?:[\s\-–—−：|·,，]|:(?![a-z][a-z0-9_+-]*:))+/;
+// A flag is two letters, or a black flag followed by invisible tags
 const EMOJI =
-	'(?:[\\p{Emoji_Presentation}\\p{Extended_Pictographic}][\\u{1F3FB}-\\u{1F3FF}\\uFE0F]*(?:\\u200D\\p{Extended_Pictographic}\\uFE0F?)*|:[a-z][a-z0-9_+-]*:)';
+	'(?:\\p{Regional_Indicator}{2}|\\u{1F3F4}[\\u{E0020}-\\u{E007F}]+|[\\p{Emoji_Presentation}\\p{Extended_Pictographic}][\\u{1F3FB}-\\u{1F3FF}\\uFE0F]*(?:\\u200D\\p{Extended_Pictographic}\\uFE0F?)*|:[a-z][a-z0-9_+-]*:)';
 const LEADING_EMOJI = new RegExp(`^\\s*(${EMOJI})`, 'u');
 const TRAILING_EMOJI = new RegExp(`(${EMOJI})\\s*$`, 'u');
 /** Link texts that say nothing about the item: its name is written beside them */

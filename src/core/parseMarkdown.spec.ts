@@ -292,6 +292,19 @@ Read [this](javascript:alert(1)) <b onclick="x()">now</b>.
 			]);
 		});
 
+		it('should read a flag as a single symbol', async () => {
+			const { items } = await parse(`## T
+- 🇬🇧 [One](https://one.dev) - Text. 🇧🇷 🇵🇹
+- [Two](https://two.dev) - Text. 🇧🇷🇬🇧
+- 🏴󠁧󠁢󠁥󠁮󠁧󠁿 [Three](https://three.dev) - Text.`);
+
+			expect(items).toMatchObject([
+				{ description: 'Text.', markers: ['🇬🇧', '🇧🇷', '🇵🇹'] },
+				{ description: 'Text.', markers: ['🇧🇷', '🇬🇧'] },
+				{ description: 'Text.', markers: ['🏴󠁧󠁢󠁥󠁮󠁧󠁿'] },
+			]);
+		});
+
 		it('should only treat the configured symbols as markers', async () => {
 			const markers = { '🔓': 'Open source', '💰': 'Paid' };
 			const { items, meta } = await parse(
