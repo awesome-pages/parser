@@ -1,5 +1,15 @@
 # [1.1.0](https://github.com/awesome-pages/parser/compare/v1.0.0...v1.1.0) (2025-11-10)
 
+## v1.2.2
+
+Released on 2026-12-31.
+
+### Bug Fixes
+
+- read a flag as a single marker (#31) ([f32e0e9](https://github.com/awesome-pages/parser/commit/f32e0e985fbe52a7af20a3614b7f56cb1f3e94b1))
+
+[Compare changes](https://github.com/awesome-pages/parser/compare/v1.2.1...v1.2.2)
+
 ## v1.2.1
 
 Released on 2026-12-31.
