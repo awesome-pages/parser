@@ -12,6 +12,28 @@ interface AwesomePagesData {
 }
 
 describe('remarkAwesomePagesMarkers', () => {
+	it.each([
+		['<!-- awesome-pages:', ' -->'],
+		['<!--Awesome-Pages:', '-->'],
+	])('should accept markers written as %sstart%s', async (open, close) => {
+		const markdown = [
+			'Before',
+			`${open}start${close}`,
+			'Kept',
+			`${open}ignore:start${close}`,
+			'Ignored',
+			`${open}ignore:end${close}`,
+			`${open}end${close}`,
+			'After',
+		].join('\n\n');
+		const processor = unified().use(remarkParse).use(remarkAwesomePagesMarkers);
+
+		const result = await processor.run(processor.parse(markdown) as Root);
+
+		expect(result.children).toHaveLength(1);
+		expect(result.children[0]).toMatchObject({ children: [{ value: 'Kept' }] });
+	});
+
 	describe('without start/end markers', () => {
 		it('should keep all content when no markers are present', async () => {
 			const markdown = `# Hello
